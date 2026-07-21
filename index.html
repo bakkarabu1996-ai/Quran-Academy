@@ -947,7 +947,7 @@
 <div class="floatlant" style="left:85%;top:58%;animation-delay:5s"><svg width="34" height="40" viewBox="0 0 84 96" fill="none" stroke="#E8B339" stroke-width="3"><rect x="34" y="2" width="16" height="7" rx="3.5"/><rect x="18" y="13" width="48" height="64" rx="18"/><rect x="26" y="21" width="32" height="48" rx="12"/><rect x="24" y="77" width="36" height="9" rx="4.5"/></svg></div>
 <div id="confetti"></div><div id="toast"></div>
 <header><div class="hbar">
-  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">build&nbsp;Jul06-C</span></div>
+  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">build&nbsp;Jul14-A</span></div>
   <div class="counters" id="counters" style="display:none">
     <span class="pill">🏮 <span id="litCount">0</span>/<span id="totCount">0</span></span>
     <span class="pill">⭐ <span id="starCount">0</span></span>
@@ -1007,7 +1007,7 @@ const L=[
  {g:"ا",n:"Alif",s:"a",ar:"أَلِف",c:"a",fb:"alif"},{g:"ب",n:"Baa",s:"b",ar:"بَا",c:"b",fb:"baa"},{g:"ت",n:"Taa",s:"t",ar:"تَا",c:"t",fb:"taa"},
  {g:"ث",n:"Thaa",s:"th",ar:"ثَا",c:"th",fb:"thaa"},{g:"ج",n:"Jeem",s:"j",ar:"جِيم",c:"j",fb:"jeem"},{g:"ح",n:"Ḥaa",s:"ḥ",ar:"حَا",c:"H",fb:"haa"},
  {g:"خ",n:"Khaa",s:"kh",ar:"خَا",c:"kh",fb:"khaa"},{g:"د",n:"Daal",s:"d",ar:"دَال",c:"d",fb:"daal"},{g:"ذ",n:"Dhaal",s:"dh",ar:"ذَال",c:"dh",fb:"dhaal"},
- {g:"ر",n:"Raa",s:"r",ar:"رَا",c:"r",fb:"raa"},{g:"ز",n:"Zaay",s:"z",ar:"زَاي",c:"z",fb:"zaay"},{g:"س",n:"Seen",s:"s",ar:"سِين",c:"s",fb:"seen"},
+ {g:"ر",n:"Raa",s:"r",ar:"رَا",c:"r",fb:"raa"},{g:"ز",n:"Zaa",s:"z",ar:"زَا",c:"z",fb:"zaa"},{g:"س",n:"Seen",s:"s",ar:"سِين",c:"s",fb:"seen"},
  {g:"ش",n:"Sheen",s:"sh",ar:"شِين",c:"sh",fb:"sheen"},{g:"ص",n:"Ṣaad",s:"ṣ",ar:"صَاد",c:"S",fb:"saad"},{g:"ض",n:"Ḍaad",s:"ḍ",ar:"ضَاد",c:"D",fb:"daad"},
  {g:"ط",n:"Ṭaa",s:"ṭ",ar:"طَا",c:"T",fb:"taa"},{g:"ظ",n:"Ẓaa",s:"ẓ",ar:"ظَا",c:"Z",fb:"zaa"},{g:"ع",n:"ʿAyn",s:"ʿ",ar:"عَيْن",c:"ʿa",fb:"ayn"},
  {g:"غ",n:"Ghayn",s:"gh",ar:"غَيْن",c:"gh",fb:"ghayn"},{g:"ف",n:"Faa",s:"f",ar:"فَا",c:"f",fb:"faa"},{g:"ق",n:"Qaaf",s:"q",ar:"قَاف",c:"q",fb:"qaaf"},
@@ -1017,7 +1017,7 @@ const L=[
 ];
 const byG={};L.forEach(x=>byG[x.g]=x);
 const HK={a:"\u064E",i:"\u0650",u:"\u064F"},SUK="\u0652",SH="\u0651",TW={an:"\u064B",in:"\u064D",un:"\u064C"};
-const TTSFIX={baa:"bah",taa:"tah",thaa:"thah",haa:"hah",khaa:"khah",raa:"rah",faa:"fah",yaa:"yah",zaa:"zah",zaay:"zay",waaw:"waw"};function Let(g){const x=byG[g];return{disp:x.g,say:x.ar,label:x.s,name:x.n,fb:x.fb,en:(TTSFIX[x.fb]||x.fb),kind:"letter"};}
+const TTSFIX={baa:"bah",taa:"tah",thaa:"thah",haa:"hah",khaa:"khah",raa:"rah",faa:"fah",yaa:"yah",zaa:"zah",waaw:"waw"};function Let(g){const x=byG[g];return{disp:x.g,say:x.ar,label:x.s,name:x.n,fb:x.fb,en:(TTSFIX[x.fb]||x.fb),kind:"letter"};}
 const ZWJ='\u200D';
 /* Six "one-way joiners" connect only to the letter before them, so they have
    just two shapes: isolated, and a connected form (joined on the right). The
