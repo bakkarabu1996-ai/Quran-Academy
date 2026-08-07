@@ -1070,7 +1070,7 @@
 <div class="floatlant" style="left:85%;top:58%;animation-delay:5s"><svg width="34" height="40" viewBox="0 0 84 96" fill="none" stroke="#E8B339" stroke-width="3"><rect x="34" y="2" width="16" height="7" rx="3.5"/><rect x="18" y="13" width="48" height="64" rx="18"/><rect x="26" y="21" width="32" height="48" rx="12"/><rect x="24" y="77" width="36" height="9" rx="4.5"/></svg></div>
 <div id="confetti"></div><div id="toast"></div>
 <header><div class="hbar">
-  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">build&nbsp;Jul25-S</span></div>
+  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">build&nbsp;Jul25-T</span></div>
   <div class="counters" id="counters" style="display:none">
     <span class="pill">🏮 <span id="litCount">0</span>/<span id="totCount">0</span></span>
     <span class="pill">⭐ <span id="starCount">0</span></span>
@@ -2041,7 +2041,29 @@ function prev(){if(!inLesson||!cur||!cur.q)return;if(cur.i>0)cur.i--;step();}
 function awardStar(){if(cur&&cur.done&&cur.done.has(cur.i))return;addStar();if(cur)cur.earnedCoins=(cur.earnedCoins||0)+1;}
 function resetScroll(){try{window.scrollTo(0,0);}catch(e){}try{if(document.documentElement)document.documentElement.scrollTop=0;if(document.body)document.body.scrollTop=0;}catch(e){}const a=document.getElementById('app');if(a&&typeof a.scrollTop==='number')a.scrollTop=0;}
 function saveResumePoint(){try{if(inLesson&&cur&&!cur.practice&&cur.q&&cur.i>0&&cur.q[cur.i]&&cur.q[cur.i].t!=='reward'){state.resume={gi:cur.gi,i:cur.i,done:[...cur.done]};save();}}catch(_){}}
-function step(){stopSpeech();resetScroll();saveResumePoint();const s=cur.q[cur.i];if(s.t==='intro')return introV();if(s.t==='story')return storyV(s);if(s.t==='teach')return cardV(s.item,false);if(s.t==='reteach-card')return reteachCardV(s.item);if(s.t==='reteach-trace')return reteachTraceV(s.item);if(s.t==='read')return cardV(s.item,true);if(s.t==='say')return sayV(s.item);if(s.t==='recap')return recapV();if(s.t==='find')return findV();if(s.t==='choose')return chooseV();if(s.t==='trace')return traceV(s.item);if(s.t==='pop')return popV();if(s.t==='match')return matchV();if(s.t==='odd')return oddOneV();if(s.t==='inrow')return rowFindV();if(s.t==='reward')return rewardV();}
+function fitLesson(){
+ try{
+   const app=document.getElementById('app');if(!app)return;
+   const les=app.querySelector('.lesson');if(!les)return;
+   // Reset previous scaling + neutralise min-height so we measure the REAL content height
+   les.style.transform='';les.style.transformOrigin='top center';les.style.marginBottom='';
+   const prevMin=les.style.minHeight;les.style.minHeight='0px';
+   const vh=window.innerHeight||document.documentElement.clientHeight||800;
+   const rect=les.getBoundingClientRect();
+   const topOffset=rect.top;
+   const avail=vh-topOffset-10;
+   const need=les.scrollHeight;
+   les.style.minHeight=prevMin; // restore
+   if(need>avail&&avail>120){
+     let scale=avail/need;
+     if(scale<0.5)scale=0.5;
+     les.style.transform='scale('+scale+')';
+     les.style.minHeight='0px'; // don't let min-height re-inflate the scaled box
+     les.style.marginBottom=(-(need*(1-scale)))+'px';
+   }
+ }catch(_){}
+}
+function step(){stopSpeech();resetScroll();saveResumePoint();const s=cur.q[cur.i];const r=(function(){if(s.t==='intro')return introV();if(s.t==='story')return storyV(s);if(s.t==='teach')return cardV(s.item,false);if(s.t==='reteach-card')return reteachCardV(s.item);if(s.t==='reteach-trace')return reteachTraceV(s.item);if(s.t==='read')return cardV(s.item,true);if(s.t==='say')return sayV(s.item);if(s.t==='recap')return recapV();if(s.t==='find')return findV();if(s.t==='choose')return chooseV();if(s.t==='trace')return traceV(s.item);if(s.t==='pop')return popV();if(s.t==='match')return matchV();if(s.t==='odd')return oddOneV();if(s.t==='inrow')return rowFindV();if(s.t==='reward')return rewardV();})();requestAnimationFrame(()=>{fitLesson();requestAnimationFrame(fitLesson);});return r;}
 
 function storyV(s){
  const bi=s.beatIdx;
@@ -3347,6 +3369,8 @@ function syncScrollLock(){try{document.body.classList.toggle('noscroll',!!docume
 document.querySelectorAll('.overlay').forEach(o=>{try{new MutationObserver(syncScrollLock).observe(o,{attributes:true,attributeFilter:['class']});}catch(_){}});
 syncScrollLock();
 (function(){function kick(){refreshAmbient();document.removeEventListener('pointerdown',kick);document.removeEventListener('keydown',kick);}document.addEventListener('pointerdown',kick);document.addEventListener('keydown',kick);document.addEventListener('visibilitychange',function(){if(document.hidden){try{saveResumePoint();}catch(_){}}else{refreshAmbient();}});window.addEventListener('pagehide',function(){try{saveResumePoint();}catch(_){}});window.addEventListener('beforeunload',function(){try{saveResumePoint();}catch(_){}});})();
+window.addEventListener('resize',function(){if(inLesson)requestAnimationFrame(fitLesson);});
+window.addEventListener('orientationchange',function(){if(inLesson)setTimeout(fitLesson,180);});
 selectScreen();
 </script>
 </body>
