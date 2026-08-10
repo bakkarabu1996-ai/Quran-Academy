@@ -74,6 +74,7 @@
   .stage-strip{display:flex;align-items:center;gap:10px;width:100%;background:rgba(0,0,0,.14);border:1px solid rgba(232,179,57,.18);border-radius:14px;padding:10px 14px;margin-top:14px;cursor:pointer;font-family:inherit;color:var(--cream);}
   #jumpLesson{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:7px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:var(--ink);border:none;border-radius:999px;padding:11px 20px;font-family:var(--font-ui);font-weight:900;font-size:.92rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35),0 2px 0 var(--gold-deep);animation:jlbob 2.4s ease-in-out infinite;}
   #jumpLesson.show{display:inline-flex;}
+  body.no-jump #jumpLesson{display:none!important;}
   @keyframes jlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
   @media (prefers-reduced-motion:reduce){#jumpLesson{animation:none;}}
   .stage-strip .ss-ic{color:var(--gold);}
@@ -528,6 +529,21 @@
   .caldot.on{background:var(--mint);}
   .funtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:420px;margin:10px auto 0;}
   .pray-times{display:flex;flex-direction:column;gap:8px;}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;max-width:var(--col);margin:4px auto 10px;width:100%;}
+  .quiz-count{font-weight:800;font-size:.95rem;opacity:.7;}
+  .quiz-score{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:var(--gold-soft);}
+  .quiz-q{text-align:center;font-weight:900;font-size:1.4rem;margin:6px 0 12px;}
+  .quiz-glyph{display:block;margin:0 auto;background:linear-gradient(165deg,#FCF6E8,#EFE1C1);color:var(--ink);border:none;border-radius:24px;width:min(70vw,240px);height:min(40vh,200px);font-size:clamp(5rem,20vh,9rem);line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(200,148,30,.16);}
+  .quiz-hint{text-align:center;font-size:.85rem;opacity:.6;font-weight:700;margin:8px 0 14px;display:inline-flex;align-items:center;gap:4px;width:100%;justify-content:center;}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:var(--col);margin:0 auto;width:100%;}
+  .quiz-opt{border:none;border-radius:16px;padding:18px 12px;font-family:inherit;font-weight:900;font-size:1.5rem;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:var(--ink);box-shadow:0 5px 14px rgba(232,179,57,.36),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s;}
+  .quiz-opt:active{transform:translateY(2px);}
+  .quiz-opt:disabled{opacity:.85;}
+  .quiz-opt.right{background:linear-gradient(135deg,#2AB185,var(--teal));color:#fff;box-shadow:0 6px 16px rgba(15,110,86,.5);}
+  .quiz-opt.wrong{background:linear-gradient(135deg,#E76F6F,#C94F4F);color:#fff;}
+  .quiz-done{text-align:center;padding:20px 10px;}
+  .quiz-done h2{font-size:1.6rem;margin:6px 0;}
+  .quiz-final{font-size:1.15rem;font-weight:700;margin:8px 0 16px;}
   .unit-list{display:flex;flex-direction:column;gap:7px;margin:2px 0 4px;}
   .unit-row{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px 10px;background:var(--cream);border-left:5px solid var(--uc,#999);border-radius:10px;padding:9px 12px;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.18);}
   .unit-badge{background:var(--uc,#999);color:#fff;font-weight:900;font-size:.72rem;padding:3px 9px;border-radius:999px;white-space:nowrap;}
@@ -1070,7 +1086,7 @@
 <div class="floatlant" style="left:85%;top:58%;animation-delay:5s"><svg width="34" height="40" viewBox="0 0 84 96" fill="none" stroke="#E8B339" stroke-width="3"><rect x="34" y="2" width="16" height="7" rx="3.5"/><rect x="18" y="13" width="48" height="64" rx="18"/><rect x="26" y="21" width="32" height="48" rx="12"/><rect x="24" y="77" width="36" height="9" rx="4.5"/></svg></div>
 <div id="confetti"></div><div id="toast"></div>
 <header><div class="hbar">
-  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">build&nbsp;Jul25-V</span></div>
+  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">v1.0</span></div>
   <div class="counters" id="counters" style="display:none">
     <span class="pill">🏮 <span id="litCount">0</span>/<span id="totCount">0</span></span>
     <span class="pill">⭐ <span id="starCount">0</span></span>
@@ -1111,6 +1127,7 @@
 <div class="overlay" id="hall"></div>
 <div class="overlay" id="trophy"></div>
 <div class="overlay" id="alpha"></div>
+<div class="overlay" id="quiz"></div>
 <div class="overlay" id="games"></div>
 <div class="overlay" id="modal"></div>
 <button id="jumpLesson" onclick="scrollToCurrentLesson()" aria-label="Jump to my lesson"><span id="jumpIcon"></span> My lesson</button>
@@ -1923,6 +1940,7 @@ function map(){
  app.innerHTML=html;renderNav();
  setupJumpButton();
 }
+function updateJump(){try{const anyOverlay=document.querySelector('.overlay.show');const block=inLesson||!!anyOverlay||currentTab!=='journey';document.body.classList.toggle('no-jump',block);if(block){const b=document.getElementById('jumpLesson');if(b)b.classList.remove('show');}else if(window._jumpScroll){window._jumpScroll();}}catch(_){}}
 function scrollToCurrentLesson(){try{const cn=document.querySelector('.node[data-current="1"]');if(cn&&cn.scrollIntoView){cn.scrollIntoView({behavior:'smooth',block:'center'});}}catch(_){}}
 function setupJumpButton(){
  const btn=document.getElementById('jumpLesson');if(!btn)return;
@@ -1969,6 +1987,16 @@ function bumpMiss(it){if(!it||!it.disp)return 0;cur.miss=cur.miss||{};const k=it
 function clearMiss(it){if(!it||!it.disp||!cur.miss)return;delete cur.miss[cur.miss[it.disp]?it.disp:it.disp];}
 function queueReteach(it,origStepType){if(!it||!cur||!cur.q)return;if(cur.reteaching)return;cur.reteaching=true;const j=cur.i+1;const steps=[{t:'reteach-card',item:it},{t:'reteach-trace',item:it},{t:origStepType||'find',item:it,reteachRetry:true}];cur.q.splice(j,0,...steps);cur.miss[it.disp]=0;}
 function practiceItems(){return Object.values(state.weak||{}).sort((a,b)=>(b.m||0)-(a.m||0)).slice(0,8).map(x=>({disp:x.disp,say:x.say,label:x.label,name:x.name,fb:x.fb,mean:x.mean,kind:x.kind}));}
+function seenLetters(){
+ // Letters the child has actually reached: from every completed lesson, plus the current unlocked one.
+ const set={},out=[];
+ FLAT.forEach((ls,gi)=>{
+   const unlocked=gi===0||state.done[gi-1];
+   if(!(state.done[gi]||unlocked))return; // not reached yet
+   (ls.items||[]).forEach(it=>{if(it&&it.kind==='letter'&&!set[it.disp]){set[it.disp]=1;out.push({disp:it.disp,say:it.say||byG[it.disp].ar,name:it.name||byG[it.disp].n,label:it.label||byG[it.disp].s,fb:it.fb||byG[it.disp].fb,kind:'letter'});}});
+ });
+ return out;
+}
 function startPractice(){const its=practiceItems();if(its.length<2)return;startCustom({tpl:'syllable-review',label:'Tricky bits',items:its,_pool:its,_si:0,practice:true,note:'A quick review of the bits you found tricky \u2014 you can do it!'});}
 function pushN(q,t,n){for(let i=0;i<n;i++)q.push({t});}
 function qadj(n){const m=(state&&state.settings&&state.settings.q)||'normal';return m==='fewer'?Math.max(2,n-1):m==='more'?n+2:n;}
@@ -2031,13 +2059,17 @@ function buildQueue(ls){
  }
  return q;
 }
-function startLesson(gi){try{const jb=document.getElementById('jumpLesson');if(jb)jb.classList.remove('show');}catch(_){}if(state.resume&&state.resume.gi===gi){state.resume=null;save();}cur={gi,q:buildQueue(FLAT[gi]),i:0,done:new Set()};inLesson=true;renderNav();step();}
+function startLesson(gi){try{const jb=document.getElementById('jumpLesson');if(jb)jb.classList.remove('show');}catch(_){}pendingNext=false;if(state.resume&&state.resume.gi===gi){state.resume=null;save();}cur={gi,q:buildQueue(FLAT[gi]),i:0,done:new Set()};inLesson=true;renderNav();step();}
 function resumeLesson(){if(!state.resume)return;const r=state.resume;const q=buildQueue(FLAT[r.gi]);cur={gi:r.gi,q,i:Math.min(r.i,q.length-1),done:new Set(r.done||[])};inLesson=true;renderNav();step();}
-function leaveLesson(){saveResumePoint();inLesson=false;map();}
+function leaveLesson(){saveResumePoint();inLesson=false;pendingNext=false;try{const lu=document.getElementById('levelup');if(lu)lu.classList.remove('show');}catch(_){}map();updateJump();}
 function progressPct(){return Math.round((cur.i/(cur.q.length-1))*100);}
 function bar(){const showBack=cur.i>0;const li=levelInfo(state.stars);const xp=Math.round(li.into/li.per*100);return `<div class="topbar"><button class="back" onclick="leaveLesson()">${ic('arrowL',16)} Map</button>${showBack?`<button class="back lback" onclick="prev()">${ic('arrowL',16)} Back</button>`:''}<div class="progressbar"><i style="width:${progressPct()}%"></i></div><span class="stepcount">${cur.i+1}/${cur.q.length}</span></div>
  <div class="lessonxp"><span class="lvlpill">Lv ${li.lvl}</span><div class="xpbar xpbar-lesson"><i style="width:${xp}%"></i></div><span class="xpministat">${ic('star',13)} ${state.stars}</span></div>`;}
-function next(){if(!inLesson||!cur||!cur.q)return;cur.done.add(cur.i);cur.i++;if(cur.i>=cur.q.length){cur.i=cur.q.length-1;}step();}
+function next(){if(!inLesson||!cur||!cur.q)return;
+ // If the level-up popup is showing, wait — don't advance (or play the next page's audio) until it's dismissed.
+ const lu=document.getElementById('levelup');
+ if(lu&&lu.classList.contains('show')){pendingNext=true;return;}
+ cur.done.add(cur.i);cur.i++;if(cur.i>=cur.q.length){cur.i=cur.q.length-1;}step();}
 function prev(){if(!inLesson||!cur||!cur.q)return;if(cur.i>0)cur.i--;step();}
 function awardStar(){if(cur&&cur.done&&cur.done.has(cur.i))return;addStar();if(cur)cur.earnedCoins=(cur.earnedCoins||0)+1;}
 function resetScroll(){try{window.scrollTo(0,0);}catch(e){}try{if(document.documentElement)document.documentElement.scrollTop=0;if(document.body)document.body.scrollTop=0;}catch(e){}const a=document.getElementById('app');if(a&&typeof a.scrollTop==='number')a.scrollTop=0;}
@@ -2064,7 +2096,7 @@ function fitLesson(){
    }
  }catch(_){}
 }
-function step(){stopSpeech();resetScroll();saveResumePoint();const s=cur.q[cur.i];const r=(function(){if(s.t==='intro')return introV();if(s.t==='story')return storyV(s);if(s.t==='teach')return cardV(s.item,false);if(s.t==='reteach-card')return reteachCardV(s.item);if(s.t==='reteach-trace')return reteachTraceV(s.item);if(s.t==='read')return cardV(s.item,true);if(s.t==='say')return sayV(s.item);if(s.t==='recap')return recapV();if(s.t==='find')return findV();if(s.t==='choose')return chooseV();if(s.t==='trace')return traceV(s.item);if(s.t==='pop')return popV();if(s.t==='match')return matchV();if(s.t==='odd')return oddOneV();if(s.t==='inrow')return rowFindV();if(s.t==='reward')return rewardV();})();requestAnimationFrame(()=>{fitLesson();requestAnimationFrame(fitLesson);});return r;}
+function step(){stopSpeech();resetScroll();saveResumePoint();updateJump();const s=cur.q[cur.i];const r=(function(){if(s.t==='intro')return introV();if(s.t==='story')return storyV(s);if(s.t==='teach')return cardV(s.item,false);if(s.t==='reteach-card')return reteachCardV(s.item);if(s.t==='reteach-trace')return reteachTraceV(s.item);if(s.t==='read')return cardV(s.item,true);if(s.t==='say')return sayV(s.item);if(s.t==='recap')return recapV();if(s.t==='find')return findV();if(s.t==='choose')return chooseV();if(s.t==='trace')return traceV(s.item);if(s.t==='pop')return popV();if(s.t==='match')return matchV();if(s.t==='odd')return oddOneV();if(s.t==='inrow')return rowFindV();if(s.t==='reward')return rewardV();})();requestAnimationFrame(()=>{fitLesson();requestAnimationFrame(fitLesson);});return r;}
 
 function storyV(s){
  const bi=s.beatIdx;
@@ -2118,7 +2150,7 @@ function cardV(it,isRead){const big=it.disp.length>3?'glyph small':'glyph';
    <div class="trow"><button class="hear" id="hb">${ic('speaker',18)} Hear it</button><button class="next" id="nb">${isRead?'I read it '+ic('star',15):'Next '+ic('play',13)}</button></div></div></div>`;
  document.getElementById('hb').onclick=()=>playItem(it);
  document.getElementById('nb').onclick=()=>{if(isRead){awardStar();chime();}next();};
- playItem(it);}
+ setTimeout(()=>{if(inLesson&&document.getElementById('hb'))playItem(it);},450);}
 
 function reteachCardV(it){const big=it.disp.length>3?'glyph small':'glyph';
  const sub=it.kind==='letter'?`<div class="nm">${it.name}</div><div class="snd">sounds like <b>"${it.label}"</b></div>`:`<div class="snd">say <b>"${it.label}"</b></div>${it.mean?`<div class="mean">means “${it.mean}”</div>`:''}`;
@@ -2280,6 +2312,66 @@ function rewardV(){if(cur.practice){refresh();burst();confetti(18);app.innerHTML
 /* library */
 const lib=document.getElementById('lib');
 function openLib(){document.getElementById('libGrid').innerHTML=L.map(l=>`<button class="ltile" data-g="${l.g}"><span class="lg arabic">${l.g}</span><span class="ln">${l.n}</span></button>`).join('');document.querySelectorAll('#libGrid .ltile').forEach(b=>b.onclick=()=>playItem({disp:b.dataset.g,say:byG[b.dataset.g].ar,name:byG[b.dataset.g].n,fb:byG[b.dataset.g].fb}));lib.scrollTop=0;lib.classList.add('show');}
+let quizState=null;
+function startLetterQuiz(){
+ const seen=seenLetters();
+ if(seen.length<2){const o=document.getElementById('quiz');o.innerHTML=`<div class="sheet"><div class="topbar"><button class="back" onclick="closeQuiz()">${ic('arrowL',16)} Back</button><strong class="otitle">${ic('star',18)} Test me</strong></div><div class="help-b" style="margin-top:20px"><p>Learn a few more letters first, then come back to test yourself! ${CP.name}, you need to have met at least two letters to play.</p></div></div>`;o.scrollTop=0;o.classList.add('show');return;}
+ quizState={pool:seen,score:0,asked:0,total:Math.min(10,seen.length*2),done:false};
+ quizNext();
+ document.getElementById('quiz').classList.add('show');
+}
+function quizNext(){
+ if(!quizState)return;
+ stopSpeech();
+ if(quizState.asked>=quizState.total){return quizResult();}
+ const pool=quizState.pool;
+ const target=pool[Math.random()*pool.length|0];
+ // build 4 options (names): the correct one + distractors from seen letters
+ const opts=[target];
+ const others=pool.filter(x=>x.disp!==target.disp);
+ shuffle(others);
+ for(let i=0;i<others.length&&opts.length<Math.min(4,pool.length);i++)opts.push(others[i]);
+ shuffle(opts);
+ quizState.cur=target;
+ const o=document.getElementById('quiz');
+ o.innerHTML=`<div class="sheet"><div class="topbar"><button class="back" onclick="closeQuiz()">${ic('arrowL',16)} Back</button><strong class="otitle">${ic('star',18)} Test me</strong></div>
+   <div class="quiz-top"><span class="quiz-count">${quizState.asked+1} / ${quizState.total}</span><span class="quiz-score">${ic('star',14)} ${quizState.score}</span></div>
+   <div class="quiz-q">What letter is this?</div>
+   <button class="quiz-glyph arabic" onclick="playItem(quizState.cur)">${target.disp}</button>
+   <div class="quiz-hint">${ic('speaker',13)} Tap the letter to hear it</div>
+   <div class="quiz-opts">${opts.map((op,k)=>`<button class="quiz-opt" data-k="${k}" data-g="${op.disp}">${op.name}</button>`).join('')}</div></div>`;
+ o.scrollTop=0;
+ o.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=()=>quizAnswer(b,b.dataset.g===target.disp));
+ setTimeout(()=>{if(quizState&&document.getElementById('quiz').classList.contains('show'))playItem(target);},450);
+}
+function quizAnswer(btn,correct){
+ if(!quizState||quizState.locked)return;quizState.locked=true;
+ const opts=document.querySelectorAll('.quiz-opt');
+ if(correct){
+   btn.classList.add('right');quizState.score++;chime();try{burst();}catch(_){}
+   speakEn('Yes! '+quizState.cur.name);
+ }else{
+   btn.classList.add('wrong');
+   // highlight the correct one
+   opts.forEach(b=>{if(b.dataset.g===quizState.cur.disp)b.classList.add('right');});
+   speakEn('This one is '+quizState.cur.name);
+ }
+ opts.forEach(b=>b.disabled=true);
+ quizState.asked++;
+ setTimeout(()=>{if(quizState){quizState.locked=false;quizNext();}},correct?1100:1700);
+}
+function quizResult(){
+ const o=document.getElementById('quiz');const s=quizState.score,t=quizState.total;
+ const pct=Math.round(s/t*100);
+ const msg=pct>=90?'Amazing! Mashallah!':pct>=70?'Great job!':pct>=40?'Good try — keep practising!':'Keep going — you are learning!';
+ if(s>0){try{burst();confetti(Math.min(40,s*4));}catch(_){}}
+ o.innerHTML=`<div class="sheet"><div class="topbar"><button class="back" onclick="closeQuiz()">${ic('arrowL',16)} Back</button><strong class="otitle">${ic('star',18)} Test me</strong></div>
+   <div class="quiz-done"><div style="color:var(--gold)">${ic('award',56)}</div><h2>${msg}</h2><p class="quiz-final">${CP.name}, you got <b>${s}</b> out of <b>${t}</b> right!</p>
+   <div class="gov-btns"><button class="cta" onclick="startLetterQuiz()">${ic('refresh',14)} Play again</button><button class="cta alt" onclick="closeQuiz()">${ic('arrowL',14)} Back</button></div></div></div>`;
+ o.scrollTop=0;
+ quizState.done=true;
+}
+function closeQuiz(){stopSpeech();quizState=null;const o=document.getElementById('quiz');if(o)o.classList.remove('show');}
 function closeLib(){go('fun');}
 
 /* ===== Sound Studio (record parent voice) ===== */
@@ -2401,13 +2493,14 @@ function closeCert(){if(certBack==='room'){closeAllOverlays();hallScreen();}else
 /* ===== levels, badges, stickers, buddy, confetti, mini-game ===== */
 const TITLES=["New Star","Little Lantern","Bright Spark","Star Explorer","Lantern Keeper","Word Wizard","Reading Star","Shining Light","Qur'an Explorer","Master Reader"];
 function levelInfo(x){const per=25;const lvl=Math.floor(x/per)+1;return{lvl,into:x%per,per,title:TITLES[Math.min(lvl-1,TITLES.length-1)]};}
-let lastLevelShown=1;
+let lastLevelShown=1,pendingNext=false;
+function dismissLevelUp(){const o=document.getElementById('levelup');if(o)o.classList.remove('show');stopSpeech();if(pendingNext){pendingNext=false;setTimeout(next,60);}}
 function addStar(){state.stars++;state.coins=(state.coins||0)+1;save();refresh();checkBadges();const nl=levelInfo(state.stars).lvl;if(nl>lastLevelShown){lastLevelShown=nl;levelUp(nl);}}
 function toast(icHtml,text){const t=document.getElementById('toast');if(!t)return;t.innerHTML=`<span class="ti">${icHtml}</span><span>${text}</span>`;t.scrollTop=0;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600);}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function bumpDaily(){if(!state)return;const t=todayStr();if(!state.daily||state.daily.date!==t)state.daily={date:t,count:0,hit:false};state.daily.count++;const _td=dateStr();state.activeDays=state.activeDays||[];if(state.activeDays.indexOf(_td)<0){state.activeDays.push(_td);if(state.activeDays.length>120)state.activeDays=state.activeDays.slice(-120);}const goal=state.goal||2;if(state.daily.count>=goal&&!state.daily.hit){state.daily.hit=true;save();toast(ic('flame',20),'Daily goal reached \u2014 well done!');confetti(24);}else{save();}}
 function dailyCardHTML(){const t=todayStr();const d=(state.daily&&state.daily.date===t)?state.daily:{count:0};const goal=state.goal||2;const c=Math.min(d.count||0,goal);const pct=Math.round(c/goal*100);const done=(d.count||0)>=goal;return `<div class="dailycard ${done?'done':''}"><span class="dc-ic">${done?ic('check',20):ic('flame',20)}</span><div class="dc-mid"><div class="dc-t">Today's goal${done?' \u2014 done! \ud83c\udf89':''}</div><div class="dc-dots">${Array.from({length:goal},(_,k)=>'<span class="dc-dot '+(k<(d.count||0)?'on':'')+'"></span>').join('')}</div></div><span class="dc-n">${Math.min(d.count||0,goal)}/${goal}</span></div>`;}
-function levelUp(n){const li=levelInfo(state.stars);const o=document.getElementById('levelup');o.innerHTML=`<div class="lvlcard"><div style="color:var(--gold);margin-bottom:2px">${ic('star',54)}</div><div class="lvlbig">Level ${n}!</div><div class="lvltitle">${li.title}</div><button class="cta" style="margin:6px auto 0" onclick="document.getElementById('levelup').classList.remove('show')">Yay! ${ic('play',14)}</button></div>`;o.scrollTop=0;o.classList.add('show');confetti(40);chime();}
+function levelUp(n){const li=levelInfo(state.stars);const o=document.getElementById('levelup');o.innerHTML=`<div class="lvlcard"><div style="color:var(--gold);margin-bottom:2px">${ic('star',54)}</div><div class="lvlbig">Level ${n}!</div><div class="lvltitle">${li.title}</div><button class="cta" style="margin:6px auto 0" onclick="dismissLevelUp()">Yay! ${ic('play',14)}</button></div>`;o.scrollTop=0;o.classList.add('show');confetti(40);chime();}
 
 const STICKERS=['🌟','🌙','🏮','📖','🕌','⭐','✨','🌹','🐦','🦋','🌳','🐠','🌸','☀️','💎','🎈'];
 /* Hand-drawn SVG sticker set in the app's aesthetic — replaces OS emoji for visual coherence. */
@@ -2676,7 +2769,7 @@ function renderNav(){const nav=document.getElementById('nav');const top=document
 function closeAllOverlays(){if(playTimer){clearInterval(playTimer);playTimer=null;}if(typeof clearGameTimer==='function')clearGameTimer();['lib','studio','cert','room','play','more','settings','levelup','backup','dash','shop','help','duas','chapters','review','fun','pray','village','hall','trophy','alpha','games'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('show');});}
 function closeGame(){go(gameHome);}
 var gameHome='journey';
-function go(tab){stopSpeech();if(inLesson){leaveLesson();}closeAllOverlays();currentTab=tab;
+function go(tab){stopSpeech();if(inLesson){leaveLesson();}closeAllOverlays();currentTab=tab;updateJump();
  try{const jb=document.getElementById('jumpLesson');if(jb&&tab!=='journey')jb.classList.remove('show');}catch(_){}
  if(tab==='journey'){map();}else if(tab==='room'){roomScreen();}else if(tab==='play'){playMenu();}else if(tab==='fun'){funHub();}else if(tab==='games'){gamesScreen();}else if(tab==='more'){moreSheet();}
  renderNav();
@@ -2984,7 +3077,7 @@ const DUA_CATS=[
 ];
 const DUAS=DUA_CATS.reduce((a,c)=>a.concat(c.items),[]);
 function speakEn(t,cb){if(muted)return;try{if(!('speechSynthesis'in window)){if(cb)cb();return;}const sy=window.speechSynthesis;if(!IS_IOS)sy.cancel();const fire=()=>{try{if(sy.resume)sy.resume();const u=new SpeechSynthesisUtterance(t);const ev=chosenVoice();if(ev){u.voice=ev;u.lang=ev.lang;}else{u.lang='en-US';}u.rate=slowSpeak?.82:.96;u.pitch=1;if(cb)u.onend=cb;sy.speak(u);}catch(_){if(cb)cb();}};if(IS_IOS){setTimeout(fire,90);}else{fire();}}catch(_){if(cb)cb();}}
-function sayPrompt(en,arItem){if(muted)return;let done=false;const go=()=>{if(done)return;done=true;if(arItem)playItem(arItem);};if('speechSynthesis'in window){speakEn(en,go);setTimeout(go,2600);}else{go();}}
+function sayPrompt(en,arItem){if(muted)return;let done=false;const go=()=>{if(done)return;done=true;if(arItem)playItem(arItem);};if('speechSynthesis'in window){setTimeout(()=>{if(!inLesson)return;speakEn(en,go);},450);setTimeout(go,3050);}else{setTimeout(go,450);}}
 function buddySpeak(){const l=BUDDY_LINES[Math.random()*BUDDY_LINES.length|0];const el=document.getElementById('buddySpeech');if(el)el.textContent=l;speakEn(l);}
 function pickDua(){return DUAS[Math.random()*DUAS.length|0];}
 function showSignInDua(){const d=pickDua();showModal(`<div onclick="hideModal()" style="cursor:pointer"><div style="font-size:.72rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep);opacity:.85">Today's duʿā</div><div class="arabic" style="font-size:2rem;color:var(--teal);margin:12px 0;line-height:1.7">${d.ar}</div><div style="font-weight:800;color:var(--gold-deep)">${d.tr}</div><div style="font-size:.95rem;margin-top:4px;opacity:.85">“${d.mean}”</div><div style="font-size:.74rem;opacity:.5;font-weight:700;margin-top:16px">tap or click to continue</div></div>`);}
@@ -3045,7 +3138,7 @@ function numbersGuide(){const o=document.getElementById('fun');
 function funHub(){const o=document.getElementById('fun');
  const cats=[
    {title:'Prayer',icon:'pray',sub:'How to pray, step by step, and how to make wudu',tiles:[['mat','How to Pray','step by step','#B07BD6','prayerGuide()'],['drop','Wudu','before salah','#4FA9D8','wuduGuide()']]},
-   {title:'Words & Numbers',icon:'book',sub:'Letters, short duʿās and the Arabic numerals',tiles:[['book','Chapters','read the story','#C88BD6','chaptersLibrary()'],['book','Letters','the alphabet','#6FA8DC','openLib()'],['hands','Duʿās','short prayers','#5FB89E','duaLibrary()'],['num','Numbers','٠ to ٩','#E0915A','numbersGuide()']]}
+   {title:'Words & Numbers',icon:'book',sub:'Letters, short duʿās and the Arabic numerals',tiles:[['book','Chapters','read the story','#C88BD6','chaptersLibrary()'],['book','Letters','the alphabet','#6FA8DC','openLib()'],['star','Test me','name the letter','#E8B339','startLetterQuiz()'],['hands','Duʿās','short prayers','#5FB89E','duaLibrary()'],['num','Numbers','٠ to ٩','#E0915A','numbersGuide()']]}
  ];
  const tile=t=>`<button class="funtile" style="background:${t[3]}" onclick="closeAllOverlays();${t[4]}"><span class="ft-wm">${tileArt(t[0])}</span><span class="ft-badge">${tileArt(t[0])}</span><span class="ft-text"><span class="funlb">${t[1]}</span><span class="funsub">${t[2]}</span></span></button>`;
  o.innerHTML=`<div class="sheet"><div class="topbar" style="margin-bottom:2px"><strong class="otitle">${ic('star',18)} Explore</strong></div>
@@ -3372,6 +3465,7 @@ syncScrollLock();
 (function(){function kick(){refreshAmbient();document.removeEventListener('pointerdown',kick);document.removeEventListener('keydown',kick);}document.addEventListener('pointerdown',kick);document.addEventListener('keydown',kick);document.addEventListener('visibilitychange',function(){if(document.hidden){try{saveResumePoint();}catch(_){}}else{refreshAmbient();}});window.addEventListener('pagehide',function(){try{saveResumePoint();}catch(_){}});window.addEventListener('beforeunload',function(){try{saveResumePoint();}catch(_){}});})();
 window.addEventListener('resize',function(){if(inLesson)requestAnimationFrame(fitLesson);});
 window.addEventListener('orientationchange',function(){if(inLesson)setTimeout(fitLesson,180);});
+setInterval(updateJump,400);
 selectScreen();
 </script>
 </body>
