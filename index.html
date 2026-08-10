@@ -530,6 +530,8 @@
   .funtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:420px;margin:10px auto 0;}
   .pray-times{display:flex;flex-direction:column;gap:8px;}
   .quiz-top{display:flex;justify-content:space-between;align-items:center;max-width:var(--col);margin:4px auto 10px;width:100%;}
+  .alpha-cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px auto 8px;max-width:var(--col);}
+  .alpha-cta-row .cta{margin:0;flex:1;min-width:140px;}
   .quiz-count{font-weight:800;font-size:.95rem;opacity:.7;}
   .quiz-score{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:var(--gold-soft);}
   .quiz-q{text-align:center;font-weight:900;font-size:1.4rem;margin:6px 0 12px;}
@@ -1086,7 +1088,7 @@
 <div class="floatlant" style="left:85%;top:58%;animation-delay:5s"><svg width="34" height="40" viewBox="0 0 84 96" fill="none" stroke="#E8B339" stroke-width="3"><rect x="34" y="2" width="16" height="7" rx="3.5"/><rect x="18" y="13" width="48" height="64" rx="18"/><rect x="26" y="21" width="32" height="48" rx="12"/><rect x="24" y="77" width="36" height="9" rx="4.5"/></svg></div>
 <div id="confetti"></div><div id="toast"></div>
 <header><div class="hbar">
-  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">v1.0</span></div>
+  <div class="brand"><svg viewBox="0 0 120 140"><use href="#mascotSym"/></svg> Letter Lanterns<span class="brand-ver">v1.1</span></div>
   <div class="counters" id="counters" style="display:none">
     <span class="pill">🏮 <span id="litCount">0</span>/<span id="totCount">0</span></span>
     <span class="pill">⭐ <span id="starCount">0</span></span>
@@ -2635,7 +2637,7 @@ function alphabetScreen(){closeAllOverlays();
    <p class="alpha-intro">These are the <b>28 letters</b> of the Arabic alphabet. Tap or click any letter to hear its name \u2014 you'll learn them one step at a time on your journey.</p>
    <div class="alpha-grid">${tiles}</div>
    <p class="alpha-note">${ic('question',13)} The voice here is a simple guide \u2014 please confirm pronunciations with a qualified teacher.</p>
-   <button class="cta" style="margin:16px auto 8px" onclick="go('journey')">Start the journey ${ic('play',14)}</button>
+   <div class="alpha-cta-row"><button class="cta" onclick="go('journey')">Start the journey ${ic('play',14)}</button><button class="cta alt" onclick="startLetterQuiz()">${ic('star',14)} Test me</button></div>
   </div>`;
  const o=document.getElementById('alpha');o.scrollTop=0;o.classList.add('show');
 }
@@ -2671,7 +2673,7 @@ function pgOver(id,title,label,score,replay){const nb=gameFinish(id,score);const
 function setGames(html){const o=document.getElementById('games');o.innerHTML=html;o.scrollTop=0;o.classList.add('show');}
 function gameShell(title,inner){return `<div class="sheet"><div class="topbar"><button class="back" onclick="clearGameTimer();closeGame()">${ic('arrowL',16)} Back</button><strong class="otitle">${title}</strong></div><div class="game-board">${inner}</div></div>`;}
 function gamesScreen(){clearGameTimer();const o=document.getElementById('games');const n=lessonsToday();
- const gate=(lvl==='gentle')?2:5;
+ const gate=2;
  if(n<gate&&!previewAll){o.innerHTML=`<div class="sheet"><div class="topbar"><strong class="otitle">${ic('play',18)} Games</strong></div>
    <div class="games-lock">${ic('lock',46)}<h2>Games unlock after ${gate} lesson${gate>1?'s':''}</h2><p>You've finished <b>${n}</b> of <b>${gate}</b> lessons today.${n<gate?` Just <b>${gate-n}</b> more to play!`:''}</p><div class="lock-bar"><i style="width:${Math.round(n/gate*100)}%"></i></div><button class="cta" onclick="go('journey')">${ic('play',14)} Go and learn</button></div></div>`;
    o.scrollTop=0;o.classList.add('show');return;}
@@ -3138,7 +3140,8 @@ function numbersGuide(){const o=document.getElementById('fun');
 function funHub(){const o=document.getElementById('fun');
  const cats=[
    {title:'Prayer',icon:'pray',sub:'How to pray, step by step, and how to make wudu',tiles:[['mat','How to Pray','step by step','#B07BD6','prayerGuide()'],['drop','Wudu','before salah','#4FA9D8','wuduGuide()']]},
-   {title:'Words & Numbers',icon:'book',sub:'Letters, short duʿās and the Arabic numerals',tiles:[['book','Chapters','read the story','#C88BD6','chaptersLibrary()'],['book','Letters','the alphabet','#6FA8DC','openLib()'],['star','Test me','name the letter','#E8B339','startLetterQuiz()'],['hands','Duʿās','short prayers','#5FB89E','duaLibrary()'],['num','Numbers','٠ to ٩','#E0915A','numbersGuide()']]}
+   {title:'Chapters',icon:'book',sub:'Read the story of Letter Lanterns, chapter by chapter',tiles:[['book','Chapters','read the story','#C88BD6','chaptersLibrary()']]},
+   {title:'Words & Numbers',icon:'book',sub:'Letters, short duʿās and the Arabic numerals',tiles:[['book','Letters','the alphabet','#6FA8DC','openLib()'],['hands','Duʿās','short prayers','#5FB89E','duaLibrary()'],['num','Numbers','٠ to ٩','#E0915A','numbersGuide()']]}
  ];
  const tile=t=>`<button class="funtile" style="background:${t[3]}" onclick="closeAllOverlays();${t[4]}"><span class="ft-wm">${tileArt(t[0])}</span><span class="ft-badge">${tileArt(t[0])}</span><span class="ft-text"><span class="funlb">${t[1]}</span><span class="funsub">${t[2]}</span></span></button>`;
  o.innerHTML=`<div class="sheet"><div class="topbar" style="margin-bottom:2px"><strong class="otitle">${ic('star',18)} Explore</strong></div>
